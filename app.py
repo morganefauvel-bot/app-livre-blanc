@@ -122,8 +122,12 @@ st.title("📚 Assistant Diffusion Livre Blanc (Converteo)")
 
 with st.sidebar:
     st.header("⚙️ Configuration")
-    api_key_env = os.environ.get("GEMINI_API_KEY", "")
-    api_key = st.text_input("Clé API Gemini :", value=api_key_env, type="password").strip()
+    # La clé du serveur n'est jamais envoyée à la page : on affiche seulement qu'elle existe.
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if api_key:
+        st.success("Clé Gemini configurée")
+    else:
+        api_key = st.text_input("Clé API Gemini :", type="password").strip()
     model = st.selectbox(
         "Modèle :",
         [DEFAULT_MODEL, ALT_MODEL],
